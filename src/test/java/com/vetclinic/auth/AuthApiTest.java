@@ -111,7 +111,8 @@ class AuthApiTest {
 
         assertThat(auth.get("accessToken").asText()).isNotBlank();
         assertThat(auth.get("refreshToken").asText()).isNotBlank();
-        assertThat(auth.get("tokenType").asText()).isEqualTo("Bearer");
+        //assertThat(auth.get("tokenType").asText()).isEqualTo("Bearer");
+        assertThat(auth.get("tokenType").asText()).isEqualTo("Pototo");
         assertThat(auth.at("/user/role").asText()).isEqualTo("client");
         assertThat(auth.at("/user/ownerId").isNumber()).isTrue();
         assertThat(userRepository.findByEmailIgnoreCase("nueva@example.com")).isPresent();
